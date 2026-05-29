@@ -5,6 +5,7 @@ import { StudentsProvider } from "@/context/StudentsContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Loading from "@/components/Loading";
+import ScrollToTop from "@/components/ScrollToTop";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -20,6 +21,7 @@ const StudentInfo = lazy(() => import("@/pages/StudentInfo"));
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
+      <ScrollToTop />
       <StudentsProvider>
         <Header />
         <main className="flex-1">

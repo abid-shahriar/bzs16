@@ -35,25 +35,25 @@ function StudentCardItem({
   onShowDetails: () => void;
 }) {
   return (
-    <div className="group rounded-xl border border-neutral-600 bg-neutral-700/60 p-4 transition-all duration-200 hover:border-cyan-600/50 hover:shadow-lg hover:shadow-cyan-900/20">
-      <h3 className="mb-2.5 text-base font-bold capitalize text-neutral-100">
+    <div className="group flex flex-col items-center rounded-xl border border-neutral-600 bg-neutral-800/40 p-3 transition-all duration-200 hover:border-cyan-600/50 hover:shadow-lg hover:shadow-cyan-900/20">
+      <h3 className="mb-2 text-center text-sm font-bold capitalize text-neutral-100">
         {name}
       </h3>
 
-      <div className="mb-3.5 space-y-1.5">
-        <div className="flex items-center gap-3">
-          <span className="w-14 text-xs text-neutral-400">Section</span>
-          <span className="text-sm font-medium text-neutral-100">{section}</span>
+      <div className="mb-2 space-y-0.5">
+        <div className="flex items-center gap-1">
+          <span className="w-24 text-left text-xs text-neutral-400">Section:</span>
+          <span className="text-xs font-medium text-neutral-100">{section}</span>
         </div>
-        <div className="flex items-center gap-3">
-          <span className="w-14 text-xs text-neutral-400">Roll</span>
-          <span className="text-sm font-medium text-neutral-100">
+        <div className="flex items-center gap-1">
+          <span className="w-24 text-left text-xs text-neutral-400">Roll No:</span>
+          <span className="text-xs font-medium text-neutral-100">
             {String(class10Roll)}
           </span>
         </div>
-        <div className="flex items-center gap-3">
-          <span className="w-14 text-xs text-neutral-400">Blood</span>
-          <span className="text-sm font-medium text-neutral-100">
+        <div className="flex items-center gap-1">
+          <span className="w-24 text-left text-xs text-neutral-400">Blood Group:</span>
+          <span className="text-xs font-medium text-neutral-100">
             {bloodGroup}
           </span>
         </div>
@@ -61,7 +61,7 @@ function StudentCardItem({
 
       <button
         onClick={onShowDetails}
-        className="w-full rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-400 transition-all duration-200 hover:bg-cyan-500 hover:text-white"
+        className="w-full rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-400 transition-all duration-200 hover:bg-cyan-500 hover:text-white"
       >
         View Details
       </button>
@@ -96,17 +96,9 @@ export default function StudentCard() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-12">
-      <div className="mb-8 text-center">
-        <h1 className="mb-1 font-display text-xl font-bold text-neutral-100 sm:text-2xl">
-          Student Directory
-        </h1>
-        <p className="text-xs text-neutral-400">
-          Browse and search through batch members
-        </p>
-      </div>
+    <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-8 sm:pt-10">
 
-      <div className="mb-8 space-y-4">
+      <div className="mb-4 space-y-4">
         <div className="flex flex-wrap items-center justify-center gap-1.5">
           {SECTIONS.map(({ label, value }) => {
             const isActive = value === selectedSection;
@@ -167,7 +159,7 @@ export default function StudentCard() {
       </div>
 
       {!isLoading && (
-        <p className="mb-6 text-center text-xs text-neutral-400">
+        <p className="mb-4 text-center text-xs text-neutral-400">
           Showing{" "}
           <span className="font-medium text-neutral-200">
             {filteredStudents.length}
